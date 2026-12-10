@@ -48,7 +48,10 @@
     + ".cc .pw{font-size:18px;font-weight:500}"
     + ".cc .tip{font-size:13px;color:var(--text-muted);margin-top:12px}"
     + ".cc .note{font-size:13px;color:var(--text-warning);margin-top:6px}"
-    + ".cc .credit{font-size:11px;color:var(--text-muted);margin-top:8px}";
+    + ".cc .credit{font-size:11px;color:var(--text-muted);margin-top:8px}"
+    + ".cc .look{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:13px}"
+    + ".cc .look a{color:var(--text-accent);text-decoration:none;display:inline-flex;align-items:center;gap:4px}"
+    + ".cc .look a:hover{text-decoration:underline}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   function srcLabel(s) {
@@ -84,6 +87,9 @@
     + '<div class="row">' + voiceBtns + '<button id="cc-add"><i class="ti ti-plus" aria-hidden="true"></i> Add to deck ↗</button></div>'
     + '<div class="row dv"><span class="lbl">Device voice:</span><button class="dev" data-s="' + esc(C.han) + '">Hear it</button><button class="dev" data-s="' + esc(C.han) + '" data-r="0.6">Slow</button></div>'
     + "</div></div>"
+    + '<div class="look"><span class="lbl">Real examples:</span>'
+    + '<a href="https://words.hk/zidin/' + encodeURIComponent(C.han || "") + '" target="_blank" rel="noopener">words.hk ↗</a>'
+    + '<a href="https://tatoeba.org/en/sentences/search?from=yue&to=eng&query=' + encodeURIComponent(C.han || "") + '" target="_blank" rel="noopener">Tatoeba ↗</a></div>'
     + '<div class="exs">' + ex + "</div>"
     + '<div class="pick" id="cc-pick"><span class="pw" id="cc-pw"></span><button id="cc-ph"><i class="ti ti-volume" aria-hidden="true"></i> Hear it</button><a class="gtb" id="cc-pgt" href="#" style="height:32px">Google ↗</a><button id="cc-pp">Preview ↗</button><button id="cc-pa"><i class="ti ti-plus" aria-hidden="true"></i> Add to deck ↗</button></div>'
     + '<div class="tip">Tap any word in the examples to hear, preview or add it.</div>'
