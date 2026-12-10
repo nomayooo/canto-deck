@@ -20,13 +20,17 @@
     + ".cc .jp{font-size:18px;font-weight:500;color:var(--text-accent)}"
     + ".cc .en{font-size:15px;color:var(--text-secondary)}"
     + ".cc .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}"
-    + ".cc .dev{height:28px;padding:0 10px;font-size:12px}"
+    + ".cc .row button,.cc .row .gtb{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px;line-height:1;margin:0;box-sizing:border-box;vertical-align:middle}"
+    + ".cc .row.dv{margin-top:8px;gap:6px}"
+    + ".cc .row .dev{height:28px;padding:0 10px;font-size:12px}"
+    + ".cc .row .lbl{display:inline-flex;align-items:center;height:28px}"
     + ".cc .lbl{font-size:12px;color:var(--text-muted)}"
     + ".cc .on{background:var(--bg-accent);color:var(--text-accent)}"
     + ".cc .gtb{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:0.5px solid var(--border-strong);border-radius:var(--radius);color:var(--text-primary);text-decoration:none;font-size:14px}"
     + ".cc .exs{border-top:0.5px solid var(--border);margin-top:16px;padding-top:14px;display:flex;flex-direction:column;gap:18px}"
     + ".cc .ex{display:flex;gap:10px;align-items:flex-start;padding-bottom:6px}"
-    + ".cc .play{flex:none;width:32px;height:32px;padding:0}"
+    + ".cc .play{flex:none;width:32px;height:32px;padding:0;margin-top:-1px;display:inline-flex;align-items:center;justify-content:center;line-height:1;box-sizing:border-box}"
+    + ".cc .play i{font-size:16px;line-height:1;display:block}"
     + ".cc .zh{font-size:17px;line-height:1.7}"
     + ".cc .ejp{font-size:13px;color:var(--text-accent)}"
     + ".cc .een{font-size:14px;color:var(--text-secondary)}"
@@ -34,7 +38,8 @@
     + ".cc .tk:hover,.cc .tk.sel{background:var(--bg-accent);color:var(--text-accent)}"
     + ".cc .tk.self{color:var(--text-danger);font-weight:500}"
     + ".cc .gvrow{display:flex;gap:10px;margin:10px 0 4px;flex-wrap:wrap;align-items:center}"
-    + ".cc .gv{height:auto;min-height:32px;padding:6px 12px;font-size:13px;line-height:1.2;display:inline-flex;align-items:center;gap:6px}"
+    + ".cc .gv{height:32px;padding:0 12px;font-size:13px;line-height:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;margin:0}"
+    + ".cc .gvrow .src{align-self:center}"
     + ".cc .gtl{font-size:12px;color:var(--text-accent);white-space:nowrap}"
     + ".cc .src{display:inline-block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--surface-1);color:var(--text-muted)}"
     + ".cc .src.gen{color:var(--text-warning,var(--text-muted))}"
@@ -77,7 +82,7 @@
     + '<div class="cc"><div class="top"><div class="han">' + esc(C.han) + '</div><div style="flex:1;min-width:160px">'
     + '<div class="jp">' + esc(C.jp) + '</div><div class="en">' + esc(C.en) + "</div>"
     + '<div class="row">' + voiceBtns + '<button id="cc-add"><i class="ti ti-plus" aria-hidden="true"></i> Add to deck ↗</button></div>'
-    + '<div class="row" style="margin-top:8px;gap:6px"><span class="lbl">Device voice:</span><button class="dev" data-s="' + esc(C.han) + '">Hear it</button><button class="dev" data-s="' + esc(C.han) + '" data-r="0.6">Slow</button></div>'
+    + '<div class="row dv"><span class="lbl">Device voice:</span><button class="dev" data-s="' + esc(C.han) + '">Hear it</button><button class="dev" data-s="' + esc(C.han) + '" data-r="0.6">Slow</button></div>'
     + "</div></div>"
     + '<div class="exs">' + ex + "</div>"
     + '<div class="pick" id="cc-pick"><span class="pw" id="cc-pw"></span><button id="cc-ph"><i class="ti ti-volume" aria-hidden="true"></i> Hear it</button><a class="gtb" id="cc-pgt" href="#" style="height:32px">Google ↗</a><button id="cc-pp">Preview ↗</button><button id="cc-pa"><i class="ti ti-plus" aria-hidden="true"></i> Add to deck ↗</button></div>'
