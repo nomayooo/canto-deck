@@ -27,3 +27,7 @@ A Cantonese flashcard deck: flip-card practice and a word list, with Jyutping, t
 ## Audio
 
 Pronunciation uses the device's text-to-speech with a Cantonese (Hong Kong) voice. Browsers like Chrome and Edge include one; the Claude desktop app needs a Cantonese voice installed in the operating system.
+
+## Preview cards and audio
+- `preview/card.js` is the shared design for the Cantonese preview cards shown in chat. Each card loads it from jsDelivr and only supplies the word's data.
+- `audio/` holds Google voice clips (Chirp 3 HD, Achernar) for words, one MP3 per word. Cards link to them through jsDelivr.
