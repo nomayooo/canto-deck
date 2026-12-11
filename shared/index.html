@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shared Cantonese cards</title>
+<style>
+:root{--bg:#f1f3f1;--surface:#fff;--line:#d9e0dc;--ink:#1c2420;--muted:#76827c;--accent:#1d7a5f;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#151b19;--surface:#1e2724;--line:#2f3b37;--ink:#e9efec;--muted:#8e9a94;--accent:#5cc7a4;color-scheme:dark}}
+body{margin:0;padding:24px 16px 48px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:1.4rem;font-weight:600;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+a.t{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+a.t:hover{border-color:var(--accent)}
+.h{font-size:1.6rem;font-weight:600;font-family:"Noto Serif HK","PingFang HK","Microsoft JhengHei",serif}
+.j{color:var(--accent);font-size:.9rem}.e{color:var(--muted);font-size:.85rem}
+</style></head>
+<body><div class="wrap"><h1>Shared Cantonese cards</h1><div class="grid" id="g">Loading…</div></div>
+<script>
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});};
+fetch("list.json").then(function(r){return r.json();}).then(function(l){
+  document.getElementById("g").innerHTML=l.length?l.map(function(c){return '<a class="t" href="../card/?w='+encodeURIComponent(c.han)+'"><div class="h">'+esc(c.han)+'</div><div class="j">'+esc(c.jp)+'</div><div class="e">'+esc(c.en)+'</div></a>';}).join(""):"No cards shared yet.";
+}).catch(function(){document.getElementById("g").textContent="No cards shared yet.";});
+</script></body></html>

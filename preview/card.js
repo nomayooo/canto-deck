@@ -94,7 +94,7 @@
     + '<a href="https://tatoeba.org/en/sentences/search?from=yue&to=eng&query=' + encodeURIComponent(C.han || "") + '" target="_blank" rel="noopener">Tatoeba ↗</a></div>'
     + '<div class="exs">' + ex + "</div>"
     + '<div class="pick" id="cc-pick"><span class="pw" id="cc-pw"></span><button id="cc-pg" style="display:none"><i class="ti ti-volume" aria-hidden="true"></i> Hear it</button><a class="gtb" id="cc-pgt" href="#" style="height:32px">Google ↗</a><button id="cc-pp">Preview ↗</button><button id="cc-pa"><i class="ti ti-plus" aria-hidden="true"></i> Add to deck ↗</button></div>'
-    + '<div class="tip">Tap any word in the examples to hear, preview or add it.</div>'
+    + '<div class="tip">' + (typeof sendPrompt === "function" ? "Tap any word in the examples to hear, preview or add it." : "Tap any word in the examples to hear it.") + "</div>"
     + '<div class="note" id="cc-note"></div>'
     + (credit.length ? '<div class="credit">' + esc(credit.join(" · ")) + "</div>" : "")
     + "</div>";
@@ -132,6 +132,9 @@
       document.getElementById("cc-pg").style.display = tokUrl(cur) ? "inline-flex" : "none";
     }
   });
+  if (typeof sendPrompt !== "function") {
+    ["cc-add", "cc-pp", "cc-pa"].forEach(function (id) { var el = document.getElementById(id); if (el) el.style.display = "none"; });
+  }
   document.getElementById("cc-add").onclick = function () { send("aa " + C.han); };
   document.getElementById("cc-pg").onclick = function (e) { var u = tokUrl(cur); if (u) playGA(1, e.currentTarget, u); };
   document.getElementById("cc-pp").onclick = function () { send("p " + cur); };

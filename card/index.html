@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cantonese card</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+/* The chat card uses the Claude app's colour tokens; these stand in for them on the public page. */
+:root{--surface-1:#f1f3f1;--surface-2:#ffffff;--border:#d9e0dc;--border-strong:#b5c0ba;--text-primary:#1c2420;--text-secondary:#4f5b55;
+--text-muted:#76827c;--text-accent:#1d7a5f;--text-danger:#b8322a;--text-warning:#9a6700;--text-success:#1d7a5f;--bg-accent:#e3f1ec;--radius:10px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--surface-1:#26302c;--surface-2:#1e2724;--border:#2f3b37;--border-strong:#45534d;--text-primary:#e9efec;
+--text-secondary:#b9c4bf;--text-muted:#8e9a94;--text-accent:#5cc7a4;--text-danger:#f07a6f;--text-warning:#e0b450;--text-success:#5cc7a4;--bg-accent:#1f3a31;color-scheme:dark}}
+body{margin:0;padding:24px 16px 48px;background:var(--surface-1);color:var(--text-primary);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:560px;margin:0 auto}
+button{font:inherit;font-size:14px;color:var(--text-primary);background:var(--surface-2);border:0.5px solid var(--border-strong);border-radius:var(--radius);cursor:pointer}
+button:hover{background:var(--surface-1)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.foot{font-size:13px;color:var(--text-muted);margin-top:16px}
+.foot a{color:var(--text-accent)}
+</style></head>
+<body><div class="wrap">
+<div id="canto-card"><div id="cc-status" style="font-size:14px;color:var(--text-muted)">Loading card…</div></div>
+<div class="foot"><a href="../shared/">More Cantonese cards</a></div>
+</div>
+<script>
+(function(){
+  var w=new URLSearchParams(location.search).get("w")||"";
+  var st=document.getElementById("cc-status");
+  if(!w){st.textContent="No word given. Open a link like card/?w=尖沙咀";return;}
+  document.title=w+" · Cantonese card";
+  fetch("../shared/"+encodeURIComponent(w)+".json").then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+    window.CANTO_CARD=d;
+    var s=document.createElement("script");s.src="../preview/card.js";document.body.appendChild(s);
+  }).catch(function(){st.textContent="This card hasn't been shared.";});
+})();
+</script>
+</body></html>
