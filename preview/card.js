@@ -3,7 +3,8 @@
      <div id="canto-card"></div>
      <script>window.CANTO_CARD = {han, jp, en, audio, ex:[{tok:[...], jp, en, src}]}</script>
      <script src="https://cdn.jsdelivr.net/gh/nomayooo/canto-deck@<commit>/preview/card.js"></script>
-   audio: URL of the Google voice clip (or null). src: "words.hk" | "tatoeba:<id>" | "generated". */
+   audio: URL of the Google voice clip (or null). src: "words.hk" | "tatoeba:<id>" | "generated".
+   audioBase + tokAudio (optional): tapped example words that have a clip play from audioBase + encodeURIComponent(word) + ".mp3". */
 (function () {
   var C = window.CANTO_CARD || {};
   var root = document.getElementById("canto-card");
@@ -46,6 +47,7 @@
     + ".cc .src.ok{color:var(--text-success,var(--text-muted))}"
     + ".cc .pick{display:none;margin-top:12px;background:var(--surface-1);border-radius:var(--radius);padding:10px 12px;align-items:center;gap:8px;flex-wrap:wrap}"
     + ".cc .pw{font-size:18px;font-weight:500}"
+    + ".cc .pick button,.cc .pick .gtb{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 10px;line-height:1;margin:0;box-sizing:border-box}"
     + ".cc .tip{font-size:13px;color:var(--text-muted);margin-top:12px}"
     + ".cc .note{font-size:13px;color:var(--text-warning);margin-top:6px}"
     + ".cc .credit{font-size:11px;color:var(--text-muted);margin-top:8px}"
@@ -91,7 +93,7 @@
     + '<a href="https://words.hk/zidin/' + encodeURIComponent(C.han || "") + '" target="_blank" rel="noopener">words.hk ↗</a>'
     + '<a href="https://tatoeba.org/en/sentences/search?from=yue&to=eng&query=' + encodeURIComponent(C.han || "") + '" target="_blank" rel="noopener">Tatoeba ↗</a></div>'
     + '<div class="exs">' + ex + "</div>"
-    + '<div class="pick" id="cc-pick"><span class="pw" id="cc-pw"></span><button id="cc-ph"><i class="ti ti-volume" aria-hidden="true"></i> Hear it</button><a class="gtb" id="cc-pgt" href="#" style="height:32px">Google ↗</a><button id="cc-pp">Preview ↗</button><button id="cc-pa"><i class="ti ti-plus" aria-hidden="true"></i> Add to deck ↗</button></div>'
+    + '<div class="pick" id="cc-pick"><span class="pw" id="cc-pw"></span><button id="cc-pg" style="display:none"><i class="ti ti-brand-google" aria-hidden="true"></i> Google voice</button><button id="cc-ph"><i class="ti ti-volume" aria-hidden="true"></i> Hear it</button><a class="gtb" id="cc-pgt" href="#" style="height:32px">Google ↗</a><button id="cc-pp">Preview ↗</button><button id="cc-pa"><i class="ti ti-plus" aria-hidden="true"></i> Add to deck ↗</button></div>'
     + '<div class="tip">Tap any word in the examples to hear, preview or add it.</div>'
     + '<div class="note" id="cc-note"></div>'
     + (credit.length ? '<div class="credit">' + esc(credit.join(" · ")) + "</div>" : "")
@@ -99,10 +101,10 @@
 
   var note = document.getElementById("cc-note");
   var ga = null;
-  function playGA(rate, btn) {
+  function playGA(rate, btn, url) {
     if ("speechSynthesis" in window) speechSynthesis.cancel();
     if (ga) ga.pause();
-    ga = new Audio(C.audio); ga.playbackRate = rate;
+    ga = new Audio(url || C.audio); ga.playbackRate = rate;
     btn.classList.add("on");
     var off = function () { btn.classList.remove("on"); };
     ga.onended = off;
@@ -125,6 +127,11 @@
     u.rate = r || 0.9; speechSynthesis.speak(u);
   }
   var cur = "";
+  var tokSet = {}; (C.tokAudio || []).forEach(function (t) { tokSet[t] = 1; });
+  function tokUrl(t) {
+    if (t === C.han && C.audio) return C.audio;
+    return C.audioBase && tokSet[t] ? C.audioBase + encodeURIComponent(t) + ".mp3" : null;
+  }
   root.addEventListener("click", function (e) {
     var g = e.target.closest("[data-gv]"); if (g) { send("gv " + g.dataset.gv); return; }
     var s = e.target.closest("[data-s]"); if (s) { say(s.dataset.s, +s.dataset.r || 0.9); return; }
@@ -135,10 +142,12 @@
       document.getElementById("cc-pw").textContent = cur;
       document.getElementById("cc-pgt").href = GT(cur);
       document.getElementById("cc-pick").style.display = "flex";
+      document.getElementById("cc-pg").style.display = tokUrl(cur) ? "inline-flex" : "none";
     }
   });
   document.getElementById("cc-add").onclick = function () { send("aa " + C.han); };
   document.getElementById("cc-ph").onclick = function () { say(cur); };
+  document.getElementById("cc-pg").onclick = function (e) { var u = tokUrl(cur); if (u) playGA(1, e.currentTarget, u); };
   document.getElementById("cc-pp").onclick = function () { send("p " + cur); };
   document.getElementById("cc-pa").onclick = function () { send("aa " + cur); };
 })();
