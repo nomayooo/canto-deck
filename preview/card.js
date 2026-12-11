@@ -81,7 +81,7 @@
   if (srcs.some(function (s) { return s.indexOf("tatoeba:") === 0; })) credit.push("Tatoeba examples CC BY 2.0 FR");
 
   var voiceBtns = C.audio
-    ? '<button id="cc-ga"><i class="ti ti-brand-google" aria-hidden="true"></i> Google voice</button><button id="cc-gas">Slow</button>'
+    ? '<button id="cc-ga"><i class="ti ti-volume" aria-hidden="true"></i> Hear it</button><button id="cc-gas">Slow</button><a class="gtl" href="' + GT(C.han) + '" target="_blank" rel="noopener">Google Translate ↗</a>'
     : '<a class="gtb" href="' + GT(C.han) + '"><i class="ti ti-language" aria-hidden="true"></i> Hear on Google Translate ↗</a>';
 
   root.innerHTML = '<h2 class="sr-only">Cantonese preview card for ' + esc(C.han) + ", " + esc(C.jp) + ", meaning " + esc(C.en) + ".</h2>"
@@ -93,7 +93,7 @@
     + '<a href="https://words.hk/zidin/' + encodeURIComponent(C.han || "") + '" target="_blank" rel="noopener">words.hk ↗</a>'
     + '<a href="https://tatoeba.org/en/sentences/search?from=yue&to=eng&query=' + encodeURIComponent(C.han || "") + '" target="_blank" rel="noopener">Tatoeba ↗</a></div>'
     + '<div class="exs">' + ex + "</div>"
-    + '<div class="pick" id="cc-pick"><span class="pw" id="cc-pw"></span><button id="cc-pg" style="display:none"><i class="ti ti-brand-google" aria-hidden="true"></i> Google voice</button><a class="gtb" id="cc-pgt" href="#" style="height:32px">Google ↗</a><button id="cc-pp">Preview ↗</button><button id="cc-pa"><i class="ti ti-plus" aria-hidden="true"></i> Add to deck ↗</button></div>'
+    + '<div class="pick" id="cc-pick"><span class="pw" id="cc-pw"></span><button id="cc-pg" style="display:none"><i class="ti ti-volume" aria-hidden="true"></i> Hear it</button><a class="gtb" id="cc-pgt" href="#" style="height:32px">Google ↗</a><button id="cc-pp">Preview ↗</button><button id="cc-pa"><i class="ti ti-plus" aria-hidden="true"></i> Add to deck ↗</button></div>'
     + '<div class="tip">Tap any word in the examples to hear, preview or add it.</div>'
     + '<div class="note" id="cc-note"></div>'
     + (credit.length ? '<div class="credit">' + esc(credit.join(" · ")) + "</div>" : "")
