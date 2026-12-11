@@ -4,7 +4,8 @@
      <script>window.CANTO_CARD = {han, jp, en, audio, ex:[{tok:[...], jp, en, src}]}</script>
      <script src="https://cdn.jsdelivr.net/gh/nomayooo/canto-deck@<commit>/preview/card.js"></script>
    audio: URL of the Google voice clip (or null). src: "words.hk" | "tatoeba:<id>" | "generated".
-   audioBase + tokAudio (optional): tapped example words that have a clip play from audioBase + encodeURIComponent(word) + ".mp3". */
+   audioBase + tokAudio (optional): tapped example words with a clip play from audioBase + encodeURIComponent(word) + ".mp3".
+   Example sentences play audioBase + encodeURIComponent(tok.join("")) + ".mp3" (Google voice only; no device voice). */
 (function () {
   var C = window.CANTO_CARD || {};
   var root = document.getElementById("canto-card");
@@ -68,9 +69,9 @@
     var toks = (e.tok || []).map(function (t) {
       return isP(t) ? esc(t) : '<button class="tk' + (C.han && t.indexOf(C.han) >= 0 ? " self" : "") + '">' + esc(t) + "</button>";
     }).join("");
-    return '<div class="ex"><button class="play" data-s="' + esc(text) + '" aria-label="Play example ' + (i + 1) + ' with device voice"><i class="ti ti-player-play" aria-hidden="true"></i></button>'
+    return '<div class="ex">' + (C.audioBase ? '<button class="play" data-ga="' + esc(C.audioBase + encodeURIComponent(text) + ".mp3") + '" aria-label="Play example ' + (i + 1) + ' with Google voice"><i class="ti ti-player-play" aria-hidden="true"></i></button>' : "")
       + '<div style="min-width:0;flex:1"><div class="zh">' + toks + '</div><div class="ejp">' + esc(e.jp) + '</div><div class="een">' + esc(e.en) + "</div>"
-      + '<div class="gvrow"><button class="gv" data-gv="' + esc(text) + '"><i class="ti ti-brand-google" aria-hidden="true"></i> Google voice ↗</button>' + srcLabel(e.src)
+      + '<div class="gvrow">' + srcLabel(e.src)
       + '<a class="gtl" href="' + GT(text) + '">Listen on Google Translate ↗</a></div></div></div>';
   }).join("");
 
@@ -87,13 +88,12 @@
     + '<div class="cc"><div class="top"><div class="han">' + esc(C.han) + '</div><div style="flex:1;min-width:160px">'
     + '<div class="jp">' + esc(C.jp) + '</div><div class="en">' + esc(C.en) + "</div>"
     + '<div class="row">' + voiceBtns + '<button id="cc-add"><i class="ti ti-plus" aria-hidden="true"></i> Add to deck ↗</button></div>'
-    + '<div class="row dv"><span class="lbl">Device voice:</span><button class="dev" data-s="' + esc(C.han) + '">Hear it</button><button class="dev" data-s="' + esc(C.han) + '" data-r="0.6">Slow</button></div>'
     + "</div></div>"
     + '<div class="look"><span class="lbl">Real examples:</span>'
     + '<a href="https://words.hk/zidin/' + encodeURIComponent(C.han || "") + '" target="_blank" rel="noopener">words.hk ↗</a>'
     + '<a href="https://tatoeba.org/en/sentences/search?from=yue&to=eng&query=' + encodeURIComponent(C.han || "") + '" target="_blank" rel="noopener">Tatoeba ↗</a></div>'
     + '<div class="exs">' + ex + "</div>"
-    + '<div class="pick" id="cc-pick"><span class="pw" id="cc-pw"></span><button id="cc-pg" style="display:none"><i class="ti ti-brand-google" aria-hidden="true"></i> Google voice</button><button id="cc-ph"><i class="ti ti-volume" aria-hidden="true"></i> Hear it</button><a class="gtb" id="cc-pgt" href="#" style="height:32px">Google ↗</a><button id="cc-pp">Preview ↗</button><button id="cc-pa"><i class="ti ti-plus" aria-hidden="true"></i> Add to deck ↗</button></div>'
+    + '<div class="pick" id="cc-pick"><span class="pw" id="cc-pw"></span><button id="cc-pg" style="display:none"><i class="ti ti-brand-google" aria-hidden="true"></i> Google voice</button><a class="gtb" id="cc-pgt" href="#" style="height:32px">Google ↗</a><button id="cc-pp">Preview ↗</button><button id="cc-pa"><i class="ti ti-plus" aria-hidden="true"></i> Add to deck ↗</button></div>'
     + '<div class="tip">Tap any word in the examples to hear, preview or add it.</div>'
     + '<div class="note" id="cc-note"></div>'
     + (credit.length ? '<div class="credit">' + esc(credit.join(" · ")) + "</div>" : "")
@@ -102,7 +102,6 @@
   var note = document.getElementById("cc-note");
   var ga = null;
   function playGA(rate, btn, url) {
-    if ("speechSynthesis" in window) speechSynthesis.cancel();
     if (ga) ga.pause();
     ga = new Audio(url || C.audio); ga.playbackRate = rate;
     btn.classList.add("on");
@@ -115,17 +114,6 @@
     document.getElementById("cc-ga").onclick = function (e) { playGA(1, e.currentTarget); };
     document.getElementById("cc-gas").onclick = function (e) { playGA(0.7, e.currentTarget); };
   }
-  function voice() {
-    var v = speechSynthesis.getVoices();
-    return v.find(function (x) { return /zh[-_]HK|yue/i.test(x.lang); }) || v.find(function (x) { return /cantonese|hong kong/i.test(x.name); });
-  }
-  function say(t, r) {
-    if (!("speechSynthesis" in window)) { note.textContent = "Device voice doesn't play here. Use Google voice instead."; return; }
-    speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(t); u.lang = "zh-HK";
-    var v = voice(); if (v) u.voice = v; else note.textContent = "No Cantonese voice on this device. Use Google voice instead.";
-    u.rate = r || 0.9; speechSynthesis.speak(u);
-  }
   var cur = "";
   var tokSet = {}; (C.tokAudio || []).forEach(function (t) { tokSet[t] = 1; });
   function tokUrl(t) {
@@ -133,8 +121,7 @@
     return C.audioBase && tokSet[t] ? C.audioBase + encodeURIComponent(t) + ".mp3" : null;
   }
   root.addEventListener("click", function (e) {
-    var g = e.target.closest("[data-gv]"); if (g) { send("gv " + g.dataset.gv); return; }
-    var s = e.target.closest("[data-s]"); if (s) { say(s.dataset.s, +s.dataset.r || 0.9); return; }
+    var g = e.target.closest("[data-ga]"); if (g) { playGA(1, g, g.dataset.ga); return; }
     var k = e.target.closest(".tk");
     if (k) {
       root.querySelectorAll(".tk.sel").forEach(function (x) { x.classList.remove("sel"); });
@@ -146,7 +133,6 @@
     }
   });
   document.getElementById("cc-add").onclick = function () { send("aa " + C.han); };
-  document.getElementById("cc-ph").onclick = function () { say(cur); };
   document.getElementById("cc-pg").onclick = function (e) { var u = tokUrl(cur); if (u) playGA(1, e.currentTarget, u); };
   document.getElementById("cc-pp").onclick = function () { send("p " + cur); };
   document.getElementById("cc-pa").onclick = function () { send("aa " + cur); };
