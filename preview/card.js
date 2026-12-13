@@ -3,6 +3,7 @@
      <div id="canto-card"></div>
      <script>window.CANTO_CARD = {han, jp, en, audio, ex:[{tok:[...], jp, en, src}]}</script>
      <script src="https://cdn.jsdelivr.net/gh/nomayooo/canto-deck@<commit>/preview/card.js"></script>
+   pos (optional): part of speech label(s), e.g. "verb", "noun", "verb · noun".
    audio: URL of the Google voice clip (or null). src: "words.hk" | "tatoeba:<id>" | "generated".
    audioBase + tokAudio (optional): tapped example words with a clip play from audioBase + encodeURIComponent(word) + ".mp3".
    Example sentences play audioBase + encodeURIComponent(tok.join("")) + ".mp3" (Google voice only; no device voice). */
@@ -21,6 +22,7 @@
     + ".cc .han{font-size:52px;font-weight:500;line-height:1.1;font-family:'Noto Serif HK','PingFang HK','Microsoft JhengHei',serif}"
     + ".cc .jp{font-size:18px;font-weight:500;color:var(--text-accent)}"
     + ".cc .en{font-size:15px;color:var(--text-secondary)}"
+    + ".cc .pos{display:inline-block;vertical-align:middle;margin-left:6px;font-size:11px;font-weight:500;letter-spacing:.03em;padding:1px 8px;border-radius:999px;background:var(--bg-accent);color:var(--text-accent)}"
     + ".cc .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}"
     + ".cc .row button,.cc .row .gtb{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px;line-height:1;margin:0;box-sizing:border-box;vertical-align:middle}"
     + ".cc .row.dv{margin-top:8px;gap:6px}"
@@ -86,7 +88,7 @@
 
   root.innerHTML = '<h2 class="sr-only">Cantonese preview card for ' + esc(C.han) + ", " + esc(C.jp) + ", meaning " + esc(C.en) + ".</h2>"
     + '<div class="cc"><div class="top"><div class="han">' + esc(C.han) + '</div><div style="flex:1;min-width:160px">'
-    + '<div class="jp">' + esc(C.jp) + '</div><div class="en">' + esc(C.en) + "</div>"
+    + '<div class="jp">' + esc(C.jp) + (C.pos ? ' <span class="pos">' + esc(C.pos) + '</span>' : "") + '</div><div class="en">' + esc(C.en) + "</div>"
     + '<div class="row">' + voiceBtns + '<button id="cc-add"><i class="ti ti-plus" aria-hidden="true"></i> Add to deck ↗</button></div>'
     + "</div></div>"
     + '<div class="look"><span class="lbl">Real examples:</span>'
